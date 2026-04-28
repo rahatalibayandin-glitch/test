@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoffeeTime ☕ - Лучшая Кофейня Павлодара</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #eee;
+            line-height: 1.6;
+        }
+
+        body.light-mode {
+            background-color: #f5f5f5;
+            color: #222;
+        }
+
+        .header {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            padding: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .navbar a:hover {
+            background-color: #ff9800;
+            color: black;
+            transform: translateY(-3px);
+        }
+
+        .navbar a.active {
+            background-color: #ff9800;
+            color: black;
+        }
+
+        body.light-mode .navbar {
+            background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+        }
+
+        body.light-mode .navbar a {
+            color: black;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff9800, #ffb333);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .products-grid,
+        .offers-grid,
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card,
+        .offer-card,
+        .review-card {
+            background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            transition: 0.4s;
+            border: 1px solid rgba(255,152,0,0.2);
+        }
+
+        .product-card:hover,
+        .offer-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(255,152,0,0.3);
+            border-color: #ff9800;
+        }
+
+        .product-card img,
+        .offer-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .product-card:hover img,
+        .offer-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .product-card h3,
+        .offer-card h3 {
+            color: #ff9800;
+            font-size: 1.5em;
+            margin: 15px;
+        }
+
+        .product-card p,
+        .offer-card p {
+            color: #bbb;
+            margin: 0 15px;
+            font-size: 0.95em;
+        }
+
+        .product-price,
+        .offer-price {
+            display: block;
+            margin: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ff9800;
+        }
+
+        body.light-mode .product-card,
+        body.light-mode .offer-card,
+        body.light-mode .review-card {
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            color: #222;
+            border-color: rgba(255,152,0,0.3);
+        }
+
+        body.light-mode .product-card h3,
+        body.light-mode .offer-card h3 {
+            color: #d97706;
+        }
+
+        .review-card {
+            padding: 25px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .review-stars {
+            color: #ff9800;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .review-card h4 {
+            color: #ff9800;
+            margin-bottom: 8px;
+        }
+
+        .review-card p {
+            color: #ccc;
+            font-style: italic;
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 40px auto;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        }
+
+        .form-container input,
+        .form-container textarea,
+        .form-container select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ff9800;
+            border-radius: 8px;
+            background-color: #121212;
+            color: white;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+
+        .form-container input:focus,
+        .form-container textarea:focus,
+        .form-container select:focus {
+            outline: none;
+            border-color: #ffb333;
+            box-shadow: 0 0 10px rgba(255,152,0,0.3);
+            background-color: #1a1a1a;
+        }
+
+        .form-container label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #ff9800;
+        }
+
+        body.light-mode .form-container {
+            background: white;
+            color: #222;
+        }
+
+        body.light-mode .form-container input,
+        body.light-mode .form-container textarea,
+        body.light-mode .form-container select {
+            background-color: #f0f0f0;
+            color: black;
+            border-color: #d97706;
+        }
+
+        body.light-mode .form-container label {
+            color: #d97706;
+        }
+
+        button,
+        input[type="submit"] {
+            background: linear-gradient(135deg, #ff9800, #ffb333);
+            color: black;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255,152,0,0.3);
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover,
+        input[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,152,0,0.5);
+            background: linear-gradient(135deg, #ffb333, #ffc857);
+        }
+
+        button:active,
+        input[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .cart-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ff9800, #ffb333);
+            color: black;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255,152,0,0.4);
+            transition: 0.3s;
+            z-index: 200;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(255,152,0,0.6);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #ff3333;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 400;
+        }
+
+        .cart-modal.show {
+            display: flex;
+        }
+
+        .cart-modal-content {
+            background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 600px;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            border: 2px solid #ff9800;
+        }
+
+        .cart-modal-content h3 {
+            color: #ff9800;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            background: #121212;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .cart-item button {
+            background-color: #ff3333;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9em;
+            width: auto;
+            margin: 0;
+        }
+
+        .cart-item button:hover {
+            background-color: #cc0000;
+        }
+
+        .cart-total {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.4em;
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-size: 1.1em;
+        }
+
+        .cart-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .cart-buttons button {
+            flex: 1;
+            margin: 0;
+        }
+
+        .btn-checkout {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+        }
+
+        .btn-checkout:hover {
+            background: linear-gradient(135deg, #66bb6a, #81c784);
+        }
+
+        .btn-close {
+            background-color: #666;
+        }
+
+        .btn-close:hover {
+            background-color: #888;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 30px auto;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255,152,0,0.3);
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(76,175,80,0.4);
+            z-index: 500;
+            animation: slideIn 0.5s ease;
+            display: none;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff9800, #ffb333);
+            color: black;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            z-index: 300;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255,152,0,0.3);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        .coffee-logo {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 40px;
+            z-index: 300;
+            animation: float 3s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+        }
+
+        body.light-mode footer {
+            background: linear-gradient(135deg, #e0e0e0, #d0d0d0);
+            color: #222;
+        }
+
+        @media (max-width: 992px){
+
+    .header{
+        padding:80px 20px;
+    }
+
+    .header h1{
+        font-size:2.8em;
+    }
+
+    .header p{
+        font-size:1.1em;
+    }
+
+    .products-grid,
+    .offers-grid,
+    .reviews-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:20px;
+    }
+
+    #delivery div{
+        grid-template-columns:1fr !important;
+    }
+
+    .slider{
+        height:320px;
+    }
+    
+}
+      @media (max-width:768px){
+
+html,body{
+    overflow-x:hidden;
+}
+
+/* логотип */
+.coffee-logo{
+    top:10px;
+    left:12px;
+    font-size:28px;
+}
+
+/* кнопка темы */
+.theme-toggle{
+    top:10px;
+    right:12px;
+    width:42px;
+    height:42px;
+    font-size:18px;
+}
+
+/* шапка */
+.header{
+    padding:95px 15px 55px;
+}
+
+.header h1{
+    font-size:2em;
+    line-height:1.2;
+}
+
+.header p{
+    font-size:15px;
+    margin-top:10px;
+}
+
+/* ===== красивое меню ===== */
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:10px;
+
+    padding:10px 12px;
+
+    overflow-x:auto;
+    overflow-y:hidden;
+
+    background:rgba(18,18,18,.96);
+    backdrop-filter:blur(10px);
+
+    scrollbar-width:none;
+}
+
+.navbar::-webkit-scrollbar{
+    display:none;
+}
+
+.navbar a{
+    flex:0 0 auto;
+    white-space:nowrap;
+
+    width:auto;
+    min-width:auto;
+
+    padding:10px 16px;
+    border-radius:30px;
+
+    font-size:14px;
+
+    background:#1f1f1f;
+    border:1px solid rgba(255,152,0,.15);
+}
+
+.navbar a.active,
+.navbar a:hover{
+    background:#ff9800;
+    color:#000;
+}
+
+/* секции */
+section{
+    padding:35px 15px;
+}
+
+section h2{
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+/* карточки */
+.products-grid,
+.offers-grid,
+.reviews-grid,
+.gallery-grid{
+    grid-template-columns:1fr;
+    gap:18px;
+}
+
+.product-card img,
+.offer-card img{
+    height:210px;
+}
+
+.product-card h3,
+.offer-card h3{
+    font-size:22px;
+}
+
+.product-price,
+.offer-price{
+    font-size:20px;
+}
+
+/* формы */
+.form-container{
+    padding:22px 15px;
+    margin:20px auto;
+    border-radius:12px;
+}
+
+.form-container input,
+.form-container textarea,
+.form-container select{
+    font-size:16px;
+}
+
+/* доставка */
+#delivery div{
+    grid-template-columns:1fr !important;
+    gap:20px !important;
+}
+
+/* слайдер */
+.slider{
+    height:220px;
+}
+
+.gallery-grid img{
+    height:130px;
+}
+
+/* корзина */
+.cart-btn{
+    width:56px;
+    height:56px;
+    right:15px;
+    bottom:15px;
+    font-size:22px;
+}
+
+.cart-badge{
+    width:24px;
+    height:24px;
+    font-size:12px;
+}
+
+.cart-modal-content{
+    width:95%;
+    padding:18px;
+    max-height:85vh;
+}
+
+.cart-buttons{
+    flex-direction:column;
+}
+
+/* уведомление */
+.notification{
+    left:10px;
+    right:10px;
+    bottom:85px;
+    padding:14px;
+    font-size:14px;
+}
+
+/* footer */
+footer{
+    padding:20px 15px;
+    font-size:14px;
+}
+
+}
+
+/* ===== маленькие телефоны ===== */
+
+@media (max-width:480px){
+
+.header h1{
+    font-size:1.7em;
+}
+
+.header p{
+    font-size:14px;
+}
+
+section h2{
+    font-size:24px;
+}
+
+.navbar a{
+    font-size:13px;
+    padding:9px 14px;
+}
+
+.slider{
+    height:180px;
+}
+
+.product-card img,
+.offer-card img{
+    height:180px;
+}
+
+.gallery-grid img{
+    height:110px;
+}
+
+.review-card{
+    padding:18px;
+}
+
+.cart-item{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+}
+
+.cart-item button{
+    width:100%;
+}
+
+}
+    </style>
+</head>
+
+<body>
+    <div class="coffee-logo">☕</div>
+    
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    
+    <header class="header">
+        <h1>CoffeeTime ☕</h1>
+        <p>Лучшая кофейня в Павлодаре. Наслаждайтесь ароматом и вкусом!</p>
+    </header>
+    
+    <nav class="navbar">
+        <a href="#about" class="nav-link" onclick="setActive(this)">О нас</a>
+        <a href="#menu" class="nav-link" onclick="setActive(this)">Меню</a>
+        <a href="#season" class="nav-link" onclick="setActive(this)">Сезонные</a>
+        <a href="#reviews" class="nav-link" onclick="setActive(this)">Отзывы</a>
+        <a href="#delivery" class="nav-link" onclick="setActive(this)">Доставка</a>
+        <a href="#booking" class="nav-link" onclick="setActive(this)">Бронирование</a>
+        <a href="#gallery" class="nav-link" onclick="setActive(this)">Галерея</a>
+        <a href="#contact" class="nav-link" onclick="setActive(this)">Контакты</a>
+    </nav>
+    
+    <main>
+        <section id="about">
+            <h2>О нас</h2>
+            <p style="font-size: 1.1em; text-align: center; max-width: 800px; margin: 0 auto;">
+                CoffeeTime – мес��о для ценителей качественного кофе и свежей выпечки. 
+                Мы создаём уютную атмосферу для работы, встреч с друзьями и семейных посиделок.
+                Наши бариста – мастера своего дела, которые подбирают вкусы и рецепты на любой сезон.
+            </p>
+        </section>
+        
+        <section id="menu">
+            <h2>Меню</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://img.freepik.com/free-photo/cup-cappuccino-with-latte-art-cinnamon-sticks-rustic-surface_9975-124635.jpg?semt=ais_hybrid&w=740&q=80" alt="Капучино">
+                    <h3>Капучино</h3>
+                    <p>Ароматный кофе с нежной молочной пенкой</p>
+                    <span class="product-price">1200 тг</span>
+                    <button onclick="addToCart('Капучино', 1200)">Добавить в корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.gastronom.ru/TA5kb6pIVQmMMC9twn1JgifmqBezHDC905i1VOQD-yE/pr:recipe-step-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzIwZTJiYTBhLWU3MjItNDAwMC1hYmUwLTcyNzRlMDY2YzgwNi5wbmc.webp" alt="Латте">
+                    <h3>Латте</h3>
+                    <p>Классический кофе с молоком и сиропом</p>
+                    <span class="product-price">1300 тг</span>
+                    <button onclick="addToCart('Латте', 1300)">Добавить в корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://galata-restaurant.ru/wp-content/uploads/2022/11/kofe-i-kofejnye-zerna-1320x880.jpg" alt="Американо">
+                    <h3>Американо</h3>
+                    <p>Крепкий эспрессо с горячей водой</p>
+                    <span class="product-price">1100 тг</span>
+                    <button onclick="addToCart('Американо', 1100)">Добавить в корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://www.koolinar.ru/all_image/article/3/3938/article-dfdbb458-1a05-4043-86a6-06f0cd052eb0_large.jpg?w=400" alt="Чизкейк">
+                    <h3>Чизкейк</h3>
+                    <p>Сливочный десерт с клубникой или шоколадом</p>
+                    <span class="product-price">1500 тг</span>
+                    <button onclick="addToCart('Чизкейк', 1500)">Добавить в корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://www.koolinar.ru/all_image/article/4/4301/article-a2daa543-d0aa-4171-be3e-35038845419f_large.jpg" alt="Круассан">
+                    <h3>Круассан</h3>
+                    <p>Французская выпечка с маслом и джемом</p>
+                    <span class="product-price">900 тг</span>
+                    <button onclick="addToCart('Круассан', 900)">Добавить в корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://www.koolinar.ru/all_image/article/3/3983/article-f6bcaea0-b67a-4f6a-8c67-d5187ea4ca59_large.jpg" alt="Маффин">
+                    <h3>Маффин</h3>
+                    <p>Пышный кекс с шоколадной крошкой или ягодами</p>
+                    <span class="product-price">800 тг</span>
+                    <button onclick="addToCart('Маффин', 800)">Добавить в корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=112a67a4eab843e98976400a3a6819a50fa85e5b-12572791-images-thumbs&n=13" alt="Печенье">
+                    <h3>Печенье с шоколадом</h3>
+                    <p>Хрустящее печенье с кусочками шоколада</p>
+                    <span class="product-price">600 тг</span>
+                    <button onclick="addToCart('Печенье', 600)">Добавить в корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://pic.rutubelist.ru/video/08/da/08dab140ade93416ea8c32813d27b939.jpg" alt="Пончик">
+                    <h3>Пончик с начинкой</h3>
+                    <p>Мягкий пончик с ягодной или шоколадной начинкой</p>
+                    <span class="product-price">700 тг</span>
+                    <button onclick="addToCart('Пончик', 700)">Добавить в корзину</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://ir.ozone.ru/s3/multimedia-1-w/w1200/6932924600.jpg" alt="Эспрессо">
+                    <h3>Эспрессо с десертом</h3>
+                    <p>Крепкий эспрессо в сочетании с мини-десертом</p>
+                    <span class="product-price">1400 тг</span>
+                    <button onclick="addToCart('Эспрессо десерт', 1400)">Добавить в корзину</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="season">
+            <h2>Сезонные Предложения</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <img src="https://images.gastronom.ru/TA5kb6pIVQmMMC9twn1JgifmqBezHDC905i1VOQD-yE/pr:recipe-step-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzIwZTJiYTBhLWU3MjItNDAwMC1hYmUwLTcyNzRlMDY2YzgwNi5wbmc.webp" alt="Тыквенный латте">
+                    <h3>Тыквенный Латте</h3>
+                    <p>Нежный латте с тыквенным сиропом и специями</p>
+                    <span class="offer-price">1400 тг</span>
+                    <button onclick="addToCart('Тыквенный латте', 1400)">Добавить в корзину</button>
+                </div>
+
+                <div class="offer-card">
+                    <img src="https://static.tildacdn.com/tild6663-6565-4166-a337-613132323939/__2025-06-24__110418.png" alt="Мятный мокко">
+                    <h3>Мятный Мокко</h3>
+                    <p>Шоколадный кофе с мятным сиропом и взбитыми сливками</p>
+                    <span class="offer-price">1500 тг</span>
+                    <button onclick="addToCart('Мятный мокко', 1500)">Добавить в корзину</button>
+                </div>
+
+                <div class="offer-card">
+                    <img src="https://www.koolinar.ru/all_image/article/4/4044/article-1e261739-e81a-4033-8e3a-7265d91ae88a_large.jpg" alt="Зимний глинтвейн">
+                    <h3>Зимний Глинтвейн</h3>
+                    <p>Горячий глинтвейн со специями для уютных зимних вечеров</p>
+                    <span class="offer-price">1300 тг</span>
+                    <button onclick="addToCart('Зимний глинтвейн', 1300)">Добавить в корзину</button>
+                </div>
+
+                <div class="offer-card">
+                    <img src="https://i.pinimg.com/1200x/89/b4/27/89b427e01711d8181153129b5b967171.jpg" alt="Ягодный кофе">
+                    <h3>Летний Ягодный Кофе</h3>
+                    <p>Освежающий кофе с ягодным сиропом и льдом</p>
+                    <span class="offer-price">1200 тг</span>
+                    <button onclick="addToCart('Летний ягодный', 1200)">Добавить в корзину</button>
+                </div>
+
+                <div class="offer-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=fa940a4808a1c07ecb32f612af0028c1b721db77-5169359-images-thumbs&n=13" alt="Матча латте">
+                    <h3>Весенний Матча Латте</h3>
+                    <p>Экзотический зелёный чай матча с молоком</p>
+                    <span class="offer-price">1100 тг</span>
+                    <button onclick="addToCart('Матча латте', 1100)">Добавить в корзину</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="reviews">
+            <h2>Отзывы Клиентов</h2>
+            <div class="reviews-grid" id="reviewsContainer">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <h4>Анна Петрова</h4>
+                    <p>"Лучший кофе в городе! Атмосфера просто чудесная. Приходим сюда каждый день с подругами!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <h4>Игорь Сидоров</h4>
+                    <p>"Идеальное место для работы. Вай-фай работает отлично, кофе всегда горячий. Спасибо!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★</div>
+                    <h4>Оксана Смирнова</h4>
+                    <p>"Бариста знают своё дело! Каждая чашка кофе - это произведение искусства. Рекомендую!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★☆</div>
+                    <h4>Дмитрий Иванов</h4>
+                    <p>"Очень уютное кафе с добрым персоналом. Выпечка свежая каждый день. Спасибо за обслуживание!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <h4>Екатерина Волкова</h4>
+                    <p>"Обожаю ваш латте! И то как красиво оформляют напитки. Это настоящее искусство!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <h4>Владимир Козлов</h4>
+                    <p>"Супер места для деловых встреч и просто отдыха. Рад, что есть такое место в Павлодаре!"</p>
+                </div>
+            </div>
+            
+            <form class="form-container" id="reviewForm" onsubmit="submitReview(event)">
+                <h3>Оставить Отзыв</h3>
+                <label for="reviewName">Ваше имя:</label>
+                <input type="text" id="reviewName" placeholder="Введите ваше имя" required>
+                
+                <label for="reviewRating">Рейтинг:</label>
+                <select id="reviewRating" required>
+                    <option value="★★★★★">★★★★★ (5 звёзд)</option>
+                    <option value="★★★★☆">★★★★☆ (4 звезды)</option>
+                    <option value="★★★☆☆">★★★☆☆ (3 звезды)</option>
+                    <option value="★★☆☆☆">★★☆☆☆ (2 звезды)</option>
+                    <option value="★☆☆☆☆">★☆☆☆☆ (1 звезда)</option>
+                </select>
+                
+                <label for="reviewText">Ваш отзыв:</label>
+                <textarea id="reviewText" placeholder="Поделитесь вашим мнением о нашей кофейне..." rows="5" required></textarea>
+                
+                <input type="submit" value="Отправить Отзыв">
+            </form>
+        </section>
+        
+        <section id="delivery">
+            <h2>Доставка</h2>
+            <p style="text-align: center; font-size: 1.1em; margin-bottom: 30px;">
+                🚚 Быстрая доставка за 30 минут по Павлодару
+            </p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 30px;">
+                <form class="form-container" id="deliveryForm" onsubmit="orderDelivery(event)">
+                    <h3>Заказать Доставку</h3>
+                    <label for="deliveryName">Ваше имя:</label>
+                    <input type="text" id="deliveryName" placeholder="Введите имя" required>
+                    
+                    <label for="deliveryPhone">Телефон:</label>
+                    <input type="tel" id="deliveryPhone" placeholder="+7 (707) 125-26-64" required>
+                    
+                    <label for="deliveryAddress">Адрес доставки:</label>
+                    <input type="text" id="deliveryAddress" placeholder="ул. блабла 62" required>
+                    
+                    <label for="deliveryApartment">Квартира/дом:</label>
+                    <input type="text" id="deliveryApartment" placeholder="Кв. 72">
+                    
+                    <label for="deliverySum">Сумма заказа:</label>
+                    <input type="text" id="deliverySum" placeholder="Сумма" readonly>
+                    
+                    <input type="submit" value="Заказать Доставку">
+                </form>
+                <div style="background: linear-gradient(135deg, #2a2a2a, #1e1e1e); height: 400px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ff9800; font-size: 1.2em; border: 2px dashed #ff9800;">
+                    📍 Отслеживание доставки<br>
+                    Статус: В пути<br>
+                    Время: ~20 минут
+                </div>
+            </div>
+        </section>
+        
+        <section id="booking">
+            <h2>Бронирование Столика</h2>
+            <form class="form-container" id="bookingForm" onsubmit="submitBooking(event)">
+                <h3>Забронируйте столик</h3>
+                <label for="bookingName">Ваше имя:</label>
+                <input type="text" id="bookingName" placeholder="Введите ваше имя" required>
+                
+                <label for="bookingPhone">Телефон:</label>
+                <input type="tel" id="bookingPhone" placeholder="+7 (700) 123-45-67" required>
+                
+                <label for="bookingDate">Дата:</label>
+                <input type="date" id="bookingDate" required>
+                
+                <label for="bookingTime">Время:</label>
+                <input type="time" id="bookingTime" required>
+                
+                <label for="bookingGuests">Количество гостей:</label>
+                <select id="bookingGuests" required>
+                    <option>1 человек</option>
+                    <option>2 человека</option>
+                    <option>3 человека</option>
+                    <option>4 человека</option>
+                    <option>5 человек</option>
+                    <option>6+ человек</option>
+                </select>
+                
+                <label for="bookingWishes">Особые пожелания:</label>
+                <textarea id="bookingWishes" placeholder="Скажите нам о ваших пожеланиях..." rows="4"></textarea>
+                
+                <input type="submit" value="Забронировать Столик">
+            </form>
+        </section>
+        
+        <section id="gallery">
+            <h2>Галерея</h2>
+            <div class="slider">
+                <div class="slide active"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31" alt="Кофе 1"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" alt="Кофе 2"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Кофе 3"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187" alt="Кофе 4"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Кофе 5"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Кофе 6"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814" alt="Кофе 7"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1509785307050-d4066910ec1e" alt="Кофе 8"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c" alt="Кофе 9"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2" alt="Кофе 10"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd" alt="Кофе 11"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096" alt="Кофе 12"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1461988320302-91bde64fc8e4" alt="Кофе 13"></div>
+                <div class="slide"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd" alt="Кофе 14"></div>
+            </div>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31" alt="Галерея 1" onclick="viewSlide(0)">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" alt="Галерея 2" onclick="viewSlide(1)">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Галерея 3" onclick="viewSlide(2)">
+                <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187" alt="Галерея 4" onclick="viewSlide(3)">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Галерея 5" onclick="viewSlide(4)">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Галерея 6" onclick="viewSlide(5)">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814" alt="Галерея 7" onclick="viewSlide(6)">
+                <img src="https://images.unsplash.com/photo-1509785307050-d4066910ec1e" alt="Галерея 8" onclick="viewSlide(7)">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c" alt="Галерея 9" onclick="viewSlide(8)">
+                <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2" alt="Галерея 10" onclick="viewSlide(9)">
+                <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd" alt="Галерея 11" onclick="viewSlide(10)">
+                <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096" alt="Галерея 12" onclick="viewSlide(11)">
+                <img src="https://images.unsplash.com/photo-1461988320302-91bde64fc8e4" alt="Галерея 13" onclick="viewSlide(12)">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd" alt="Галерея 14" onclick="viewSlide(13)">
+            </div>
+        </section>
+        
+        <section id="contact">
+            <h2>Контакты</h2>
+            <div style="text-align: center; font-size: 1.1em;">
+                <p>📍 Павлодар, ул.блабла, 62</p>
+                <p>📞 +7 707 125 26 64</p>
+                <p>📧 rahatalibayandin@gmail.com</p>
+                <p>⏰ Часы работы: 08:00 - 22:00</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>© 2026 CoffeeTime ☕ | Лучший кофе в Павлодаре</p>
+    </footer>
+    
+    <button class="cart-btn" onclick="toggleCart()">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <h3>Ваша Корзина</h3>
+            <div id="cartItems"></div>
+            <div class="cart-total">Итого: <span id="cartTotal">0</span> тг</div>
+            <div class="cart-buttons">
+                <button class="btn-checkout" onclick="checkout()">Оформить Заказ</button>
+                <button class="btn-close" onclick="toggleCart()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+
+    <script>
+        let shoppingCart = [];
+        let currentSlideIndex = 0;
+        let allReviews = [];
+
+        window.addEventListener('DOMContentLoaded', function() {
+            initPage();
+        });
+
+        window.addEventListener('scroll', updateNavigation);
+
+        function initPage() {
+            loadTheme();
+            loadCart();
+            loadReviews();
+        }
+
+        function updateNavigation() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.pageYOffset >= sectionTop - 200) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function setActive(element) {
+            const allLinks = document.querySelectorAll('.nav-link');
+            allLinks.forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function addToCart(productName, price) {
+            shoppingCart.push({ 
+                name: productName, 
+                price: price, 
+                id: Date.now() 
+            });
+            
+            updateCart();
+            saveCart();
+            notify(`✅ ${productName} добавлен в корзину!`);
+        }
+
+        function updateCart() {
+            const badge = document.getElementById('cartBadge');
+            badge.textContent = shoppingCart.length;
+            
+            const cartItems = document.getElementById('cartItems');
+            
+            if (shoppingCart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty">Корзина пуста</div>';
+            } else {
+                let html = '';
+                shoppingCart.forEach((item, index) => {
+                    html += `
+                        <div class="cart-item">
+                            <div><strong>${item.name}</strong> - ${item.price} тг</div>
+                            <button type="button" onclick="removeFromCart(${index})">✕</button>
+                        </div>
+                    `;
+                });
+                cartItems.innerHTML = html;
+            }
+            
+            const total = shoppingCart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cartTotal').textContent = total;
+            
+            const deliverySum = document.getElementById('deliverySum');
+            if (deliverySum) {
+                deliverySum.value = total > 0 ? total + ' тг' : '';
+            }
+        }
+
+        function removeFromCart(index) {
+            shoppingCart.splice(index, 1);
+            updateCart();
+            saveCart();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('show');
+        }
+
+        function checkout() {
+            if (shoppingCart.length === 0) {
+                notify('❌ Корзина пуста!');
+                return;
+            }
+            
+            const total = shoppingCart.reduce((sum, item) => sum + item.price, 0);
+            notify(`✅ Заказ на ${total} тг создан!`);
+            
+            shoppingCart = [];
+            updateCart();
+            saveCart();
+            toggleCart();
+        }
+
+        function orderDelivery(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('deliveryName').value;
+            const phone = document.getElementById('deliveryPhone').value;
+            const address = document.getElementById('deliveryAddress').value;
+            
+            if (!name || !phone || !address) {
+                notify('❌ Заполните все обязательные поля!');
+                return;
+            }
+            
+            const total = shoppingCart.reduce((sum, item) => sum + item.price, 0);
+            if (total === 0) {
+                notify('❌ Добавьте товары в корзину!');
+                return;
+            }
+            
+            notify(`✅ Доставка заказана на сумму ${total} тг!`);
+            shoppingCart = [];
+            updateCart();
+            saveCart();
+            event.target.reset();
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('bookingName').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            
+            if (!name || !date || !time) {
+                notify('❌ Заполните все обязательные поля!');
+                return;
+            }
+            
+            notify(`✅ Столик забронирован на ${date} в ${time}!`);
+            event.target.reset();
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('reviewName').value;
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value;
+            
+            if (!name || !text) {
+                notify('❌ Заполните все поля!');
+                return;
+            }
+            
+            const newReview = {
+                name: name,
+                rating: rating,
+                text: text,
+                id: Date.now()
+            };
+            
+            allReviews.push(newReview);
+            saveReviews();
+            displayReview(newReview);
+            
+            notify('✅ Спасибо за ваш отзыв!');
+            event.target.reset();
+        }
+
+        function displayReview(review) {
+            const container = document.getElementById('reviewsContainer');
+            
+            const reviewElement = document.createElement('div');
+            reviewElement.className = 'review-card';
+            reviewElement.innerHTML = `
+                <div class="review-stars">${review.rating}</div>
+                <h4>${review.name}</h4>
+                <p>"${review.text}"</p>
+            `;
+            
+            container.insertBefore(reviewElement, container.firstChild);
+        }
+
+        function loadExistingReviews() {
+            const container = document.getElementById('reviewsContainer');
+            
+            allReviews.forEach(review => {
+                const reviewElement = document.createElement('div');
+                reviewElement.className = 'review-card';
+                reviewElement.innerHTML = `
+                    <div class="review-stars">${review.rating}</div>
+                    <h4>${review.name}</h4>
+                    <p>"${review.text}"</p>
+                `;
+                container.appendChild(reviewElement);
+            });
+        }
+
+        function viewSlide(index) {
+            currentSlideIndex = index;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlideIndex].classList.add('active');
+        }
+
+        setInterval(() => {
+            currentSlideIndex = (currentSlideIndex + 1) % document.querySelectorAll('.slide').length;
+            updateSlider();
+        }, 3000);
+
+        function toggleTheme() {
+            const isDarkMode = document.body.classList.contains('light-mode');
+            const button = document.querySelector('.theme-toggle');
+            
+            if (isDarkMode) {
+                document.body.classList.remove('light-mode');
+                button.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.add('light-mode');
+                button.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function notify(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(shoppingCart));
+        }
+
+        function loadCart() {
+            const saved = localStorage.getItem('cart');
+            if (saved) {
+                try {
+                    shoppingCart = JSON.parse(saved);
+                    updateCart();
+                } catch (error) {
+                    console.log('Ошибка загрузки корзины:', error);
+                }
+            }
+        }
+
+        function saveReviews() {
+            localStorage.setItem('reviews', JSON.stringify(allReviews));
+        }
+
+        function loadReviews() {
+            const saved = localStorage.getItem('reviews');
+            if (saved) {
+                try {
+                    allReviews = JSON.parse(saved);
+                    loadExistingReviews();
+                } catch (error) {
+                    console.log('Ошибка загрузки отзывов:', error);
+                }
+            }
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const button = document.querySelector('.theme-toggle');
+            
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                button.textContent = '☀️';
+            } else {
+                document.body.classList.remove('light-mode');
+                button.textContent = '🌙';
+            }
+        }
+    </script>
+</body>
+</html>
